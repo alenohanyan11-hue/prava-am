@@ -1,5 +1,5 @@
 // Offline cache: app shell + all question/image files. Bump VERSION on every release.
-const VERSION = 'prava-v7';
+const VERSION = 'prava-v8';
 const FILES = ['./', 'index.html', 'questions.js', 'expl.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   ...Array.from({length: 10}, (_, i) => `pack/g${i + 1}.js`)];
 
