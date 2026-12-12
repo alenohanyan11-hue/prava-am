@@ -1,6 +1,6 @@
 // Offline cache: app shell + all question/image files. Bump VERSION on every release.
-const VERSION = 'prava-v2';
-const FILES = ['./', 'index.html', 'questions.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+const VERSION = 'prava-v3';
+const FILES = ['./', 'index.html', 'questions.js', 'expl.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   ...Array.from({length: 10}, (_, i) => `pack/g${i + 1}.js`)];
 
 self.addEventListener('install', e => {

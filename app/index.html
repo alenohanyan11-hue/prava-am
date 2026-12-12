@@ -81,6 +81,8 @@ h3.sec{font-size:15px;color:var(--mute);margin:20px 4px 10px;font-weight:600}
 .opt.bad{background:var(--badbg);border-color:var(--bad)}
 .opt.bad i{background:var(--bad);color:#fff;border-color:var(--bad)}
 .opt[disabled]{cursor:default}
+.expl{margin:0 12px 14px;padding:12px 14px;border-radius:14px;background:light-dark(#fff6dc,#2b2410);border:1px solid light-dark(#f3d58a,#5a4614);font-size:15px;line-height:1.45}
+.expl b{display:block;font-size:13px;color:light-dark(#8a5a00,#ffc94d);margin-bottom:4px}
 .nav{display:flex;gap:10px;margin-top:14px}
 .btn{flex:1;min-height:52px;border-radius:16px;font-weight:700;font-size:16px;background:var(--card);border:1px solid var(--line);padding:0 16px}
 .btn.pri{background:var(--blue2);color:#fff;border-color:var(--blue2)}
@@ -129,9 +131,11 @@ nav.tabs .on{color:var(--blue2)}
  <button data-go="mistakes"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg><span>Սխալներ<span id="mbadge"></span></span></button>
 </div></nav>
 <script src="questions.js"></script>
+<script src="expl.js"></script>
 <script>
 {
 const G = window.QUESTIONS || [];
+const EXPL = window.EXPL || {};
 const ALL = G.flatMap(g => g.questions.map(q => ({...q, g: g.g})));
 const BY = Object.fromEntries(ALL.map(q => [q.id, q]));
 const KEY = 'prava-am-v1';
@@ -317,7 +321,7 @@ function qcard(q, chosen, reveal) {
     const n = k + 1; let cls = '';
     if (reveal) { if (n === q.a) cls = 'ok'; else if (n === chosen) cls = 'bad' } else if (n === chosen) cls = 'sel';
     return `<button class="opt ${cls}" data-o="${n}" ${reveal ? 'disabled' : ''}><i>${n}</i><span>${esc(o)}</span></button>`
-  }).join('')}</div></div>`;
+  }).join('')}</div>${reveal && EXPL[q.id] ? `<div class="expl"><b>Բացատրություն</b>${esc(EXPL[q.id])}</div>` : ''}</div>`;
 }
 
 /* ---------- tests ---------- */
