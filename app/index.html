@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Վարորդ">
+<title>Վարորդական քննություն</title>
+<meta name="claude:search" content="Мобильное приложение на армянском языке для подготовки к теоретическому экзамену на водительские права категорий A, B, C в Армении. Официальные вопросы разбиты на 10 групп, есть тренировка по группам, пробный экзамен на 20 вопросов за 30 минут, работа над ошибками и избранное. Синий интерфейс в стиле дорожных знаков с картинками дорожных ситуаций.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f8,#0c1220);--card:light-dark(#fff,#161f33);--ink:light-dark(#0d1626,#e9eef8);--mute:light-dark(#5b6880,#93a0b8);
+--blue:#0b3f8f;--blue2:light-dark(#1557c0,#4d8dff);--line:light-dark(#dbe2ee,#26324b);
+--ok:light-dark(#16803c,#3ccf72);--okbg:light-dark(#e3f6ea,#12301f);--bad:light-dark(#c62828,#ff6b6b);--badbg:light-dark(#fde8e8,#3a1618);
+--amber:#ffb300;--safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Armenian",Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#app{max-width:640px;margin:0 auto;min-height:100%;padding-bottom:calc(76px + var(--safe-b))}
+header.top{background:var(--blue);color:#fff;padding:calc(14px + var(--safe-t)) 18px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+header.top h1{font-size:20px;line-height:1.15;margin:0;font-weight:700;flex:1}
+header.top .sub{font-size:13px;opacity:.8;font-weight:500}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ib:active{background:#ffffff22}
+.ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+main{padding:16px}
+.hero{background:var(--blue);color:#fff;margin:-16px -16px 16px;padding:6px 18px 26px;border-radius:0 0 28px 28px}
+.hero h2{font-size:34px;line-height:1.05;margin:4px 0 10px;font-weight:800}
+.hero p{margin:0 0 18px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:#ffffff18;border-radius:16px;padding:12px}
+.stat b{display:block;font-size:24px;line-height:1.1}
+.stat span{font-size:13px;opacity:.85}
+.big{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.big .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--blue);color:#fff}
+.big .ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.big.accent .ic{background:var(--amber);color:#1b1300}
+.big b{display:block;font-size:17px}
+.big span{color:var(--mute);font-size:14px}
+.big:active{transform:scale(.985)}
+h3.sec{font-size:15px;color:var(--mute);margin:20px 4px 10px;font-weight:600}
+.grp{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.num{width:52px;height:52px;border-radius:50%;border:4px solid var(--blue2);display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--blue2)}
+.grp b{display:block}
+.grp small{color:var(--mute);font-size:13px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px;display:flex}
+.bar i{display:block;height:100%;background:var(--ok)}
+.bar i.r{background:var(--bad)}
+.pct{font-weight:700;color:var(--mute);font-size:14px}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.chip{flex:none;padding:9px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;min-height:40px}
+.chip.on{background:var(--blue2);border-color:var(--blue2);color:#fff}
+/* question */
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mute);font-size:14px;font-weight:600}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.strip button{flex:none;width:38px;height:38px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;scroll-snap-align:center}
+.strip .ok{background:var(--okbg);color:var(--ok);border-color:transparent}
+.strip .bad{background:var(--badbg);color:var(--bad);border-color:transparent}
+.strip .ans{background:var(--blue2);color:#fff;border-color:transparent}
+.strip .cur{outline:2px solid var(--ink);outline-offset:1px}
+.qcard{background:var(--card);border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.qcard img{display:block;width:100%;height:auto;background:#000;aspect-ratio:2/1;object-fit:contain}
+.qtext{padding:16px 16px 6px;font-size:17px;font-weight:600;line-height:1.4}
+.opts{padding:8px 12px 14px;display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;padding:12px;border-radius:14px;background:var(--bg);border:2px solid transparent;font-size:16px;line-height:1.35;min-height:48px}
+.opt i{font-style:normal;width:30px;height:30px;border-radius:9px;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:14px;border:1px solid var(--line)}
+.opt.sel{border-color:var(--blue2)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok i{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.bad i{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.nav{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;min-height:52px;border-radius:16px;font-weight:700;font-size:16px;background:var(--card);border:1px solid var(--line);padding:0 16px}
+.btn.pri{background:var(--blue2);color:#fff;border-color:var(--blue2)}
+.btn.amb{background:var(--amber);color:#1b1300;border-color:var(--amber)}
+.btn:disabled{opacity:.45}
+.star{color:var(--mute)}
+.star.on{color:var(--amber)}
+.star.on svg{fill:currentColor}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;background:#ffffff22;padding:6px 10px;border-radius:10px}
+.timer.low{background:var(--bad)}
+.res{text-align:center;padding:26px 16px;border-radius:24px;color:#fff;margin-bottom:16px}
+.res.pass{background:#16803c}.res.fail{background:#c62828}
+.res b{display:block;font-size:56px;line-height:1}
+.res h2{margin:8px 0 4px;font-size:26px}
+.list .row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px}
+.list .row img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.list .row .ph{width:44px;height:44px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-weight:700;color:var(--mute);font-size:13px}
+.list .row p{margin:0;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.list .row small{color:var(--mute);font-size:12px}
+.empty{text-align:center;color:var(--mute);padding:40px 20px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px;margin-bottom:12px}
+.set label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.set label:last-child{border:0}
+.set select{font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.hint{font-size:13px;color:var(--mute);margin:4px 4px 14px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:var(--safe-b);z-index:6}
+nav.tabs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:640px}
+nav.tabs button{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:12px;font-weight:600;color:var(--mute);min-height:60px}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs .on{color:var(--blue2)}
+.badge{background:var(--bad);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:4px}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:end center;z-index:20}
+.modal .box{background:var(--card);width:100%;max-width:640px;border-radius:24px 24px 0 0;padding:22px 18px calc(18px + var(--safe-b))}
+.modal h3{margin:0 0 6px;font-size:20px}
+.modal p{margin:0 0 16px;color:var(--mute)}
+.load{padding:60px 20px;text-align:center;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="load">Հարցերը բեռնվում են…</div></div>
+<nav class="tabs" id="tabs"><div class="in">
+ <button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Գլխավոր</button>
+ <button data-go="groups"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Խմբեր</button>
+ <button data-go="tests"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Թեստեր</button>
+ <button data-go="mistakes"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg><span>Սխալներ<span id="mbadge"></span></span></button>
+</div></nav>
+<script src="questions.js"></script>
+<script>
+{
+const G = window.QUESTIONS || [];
+const ALL = G.flatMap(g => g.questions.map(q => ({...q, g: g.g})));
+const BY = Object.fromEntries(ALL.map(q => [q.id, q]));
+const KEY = 'prava-am-v1';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app = document.getElementById('app');
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) } catch (e) {}
+S = Object.assign({ans: {}, fav: [], wrong: [], exams: []}, S || {});
+const CFG = {n: 20, min: 30, err: 2}; // official exam format: 20 questions, 30 minutes, max 2 errors
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {} };
+const ic = {
+  back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg>',
+  exam: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
+  grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+  warn: '<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>',
+  shuf: '<svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
+  starb: '<svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg>'
+};
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+const plural = (n, a) => n + ' ' + a;
+const groupStat = g => { let ok = 0, bad = 0; for (const q of G[g - 1].questions) { const a = S.ans[q.id]; if (a) a.c ? ok++ : bad++ } return {ok, bad, n: G[g - 1].questions.length} };
+
+/* images live in pack/g{N}.js (one per group), loaded in the background */
+window.IMG = window.IMG || {};
+const packs = {};
+const imgTag = (q, alt) => `<img data-q="${q.id}" alt="${alt}" ${IMG[q.id] ? `src="${IMG[q.id]}"` : ''}>`;
+function fillImgs() { for (const im of document.querySelectorAll('img[data-q]:not([src])')) { const s = IMG[im.dataset.q]; if (s) im.src = s } }
+function loadPack(g) {
+  return packs[g] ||= new Promise(r => {
+    const s = document.createElement('script');
+    s.src = `pack/g${g}.js`;
+    s.onload = s.onerror = () => { fillImgs(); r() };
+    document.head.append(s);
+  });
+}
+const loadAll = async () => { for (const g of G) if (g.questions.some(q => q.img)) await loadPack(g.g) };
+
+function record(q, choice) {
+  const c = choice === q.a;
+  S.ans[q.id] = {c, t: Date.now()};
+  S.wrong = S.wrong.filter(x => x !== q.id);
+  if (!c) S.wrong.unshift(q.id);
+  save(); badge();
+  return c;
+}
+function badge() { document.getElementById('mbadge').innerHTML = S.wrong.length ? `<span class="badge">${S.wrong.length}</span>` : '' }
+
+/* ---------- navigation ---------- */
+let view = null, timer = null;
+function setTab(t) { for (const b of document.querySelectorAll('#tabs button')) b.classList.toggle('on', b.dataset.go === t) }
+function go(name) {
+  if (view && view.exam && !view.done && name !== 'exam') { if (!confirmLeave(name)) return }
+  clearInterval(timer);
+  const tab = ['home','groups','tests','mistakes'].includes(name) ? name : null;
+  if (tab && location.hash.slice(1) !== tab) history.replaceState(null, '', '#' + tab);
+  ({home, groups, tests, mistakes}[name] || home)();
+  window.scrollTo(0, 0);
+}
+function confirmLeave(name) {
+  modal('Ընդհատե՞լ քննությունը', 'Արդյունքը չի պահպանվի։', [['Շարունակել', ''], ['Դուրս գալ', 'amb', () => { view.done = true; go(name) }]]);
+  return false;
+}
+function modal(title, text, btns) {
+  const m = document.createElement('div');
+  m.className = 'modal';
+  m.innerHTML = `<div class="box" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="nav">${btns.map((b, i) => `<button class="btn ${b[1]}" data-i="${i}">${esc(b[0])}</button>`).join('')}</div></div>`;
+  m.onclick = e => { const i = e.target.dataset.i; if (e.target === m || i != null) { m.remove(); if (i != null && btns[i][2]) btns[i][2]() } };
+  document.body.append(m);
+  m.querySelector('.btn').focus();
+}
+const header = (title, sub, back, extra = '') => `<header class="top">${back ? `<button class="ib" id="back" aria-label="Հետ">${ic.back}</button>` : ''}<h1>${esc(title)}${sub ? `<div class="sub">${esc(sub)}</div>` : ''}</h1>${extra}</header>`;
+function bindBack(to) { const b = document.getElementById('back'); if (b) b.onclick = () => go(to) }
+
+/* ---------- home ---------- */
+function home() {
+  view = null; setTab('home');
+  const done = Object.keys(S.ans).length, ok = Object.values(S.ans).filter(a => a.c).length;
+  const last = S.exams[0];
+  app.innerHTML = `${header('Վարորդական քննություն', 'Տեսություն · A, B, C կարգեր')}
+  <main><section class="hero">
+    <h2>Պատրաստվում ենք քննությանը</h2>
+    <p>${ALL.length} պաշտոնական հարց՝ 10 խմբով։ Լուծեք ըստ խմբերի և ստուգեք ձեզ փորձնական քննությամբ։</p>
+    <div class="stats">
+      <div class="stat"><b>${Math.round(done / ALL.length * 100)}%</b><span>անցած</span></div>
+      <div class="stat"><b>${done ? Math.round(ok / done * 100) : 0}%</b><span>ճիշտ</span></div>
+      <div class="stat"><b>${last ? last.ok + '/' + last.n : '—'}</b><span>վերջին քննություն</span></div>
+    </div></section>
+    <button class="big accent" data-a="exam"><div class="ic">${ic.exam}</div><div><b>Փորձնական քննություն</b><span>${CFG.n} հարց բոլոր խմբերից · ${CFG.min} րոպե · մինչև ${CFG.err} սխալ</span></div></button>
+    <button class="big" data-a="groups"><div class="ic">${ic.grid}</div><div><b>Հարցերն ըստ խմբերի</b><span>10 խումբ՝ պատասխաններով</span></div></button>
+    <button class="big" data-a="mistakes"><div class="ic">${ic.warn}</div><div><b>Աշխատանք սխալների վրա</b><span>${S.wrong.length ? plural(S.wrong.length, 'հարց') + ' սպասում է կրկնության' : 'Սխալներ դեռ չկան'}</span></div></button>
+    <button class="big" data-a="fav"><div class="ic">${ic.starb}</div><div><b>Ընտրվածներ</b><span>${S.fav.length ? plural(S.fav.length, 'հարց') : 'Նշեք դժվար հարցերը աստղանիշով'}</span></div></button>
+    <p class="hint">Հարցերը վերցված են ՀՀ ճանապարհային ոստիկանության պաշտոնական roadpolice.am կայքից («Տեսական քննության հարցաշարեր» բաժին)։ Առաջընթացը պահվում է այս սարքում։</p>
+  </main>`;
+  app.onclick = e => {
+    const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+    if (a === 'exam') startExam(); else if (a === 'fav') practice({title: 'Ընտրվածներ', ids: S.fav.slice(), back: 'home'}); else go(a);
+  };
+}
+
+/* ---------- groups ---------- */
+let gq = '';
+function groups() {
+  view = null; setTab('groups');
+  app.innerHTML = `${header('Հարցերի խմբեր', 'A, B, C կարգեր')}<main>
+    <input class="search" id="q" type="search" placeholder="Որոնում հարցի տեքստով" value="${esc(gq)}" autocomplete="off">
+    <div id="glist"></div></main>`;
+  const list = document.getElementById('glist');
+  const draw = () => {
+    const t = gq.trim().toLowerCase();
+    if (t.length >= 2) {
+      const r = ALL.filter(q => q.q.toLowerCase().includes(t) || q.o.some(o => o.toLowerCase().includes(t))).slice(0, 100);
+      list.innerHTML = r.length ? `<div class="list">${r.map(rowHtml).join('')}</div>` : '<div class="empty">Ոչինչ չի գտնվել</div>';
+      list.onclick = e => { const id = e.target.closest('[data-id]')?.dataset.id; if (id) practice({title: 'Որոնում', ids: r.map(q => q.id), start: r.findIndex(q => q.id === id), back: 'groups'}) };
+      return;
+    }
+    list.innerHTML = G.map(g => { const s = groupStat(g.g); return `<button class="grp" data-g="${g.g}"><div class="num">${g.g}</div><div><b>Խումբ ${g.g}</b><small>${plural(s.n, 'հարց')} · ճիշտ՝ ${s.ok}${s.bad ? ', սխալ՝ ' + s.bad : ''}</small><div class="bar"><i style="width:${s.ok / s.n * 100}%"></i><i class="r" style="width:${s.bad / s.n * 100}%"></i></div></div><span class="pct">${Math.round((s.ok + s.bad) / s.n * 100)}%</span></button>` }).join('');
+    list.onclick = e => { const g = e.target.closest('[data-g]')?.dataset.g; if (g) groupMenu(+g) };
+  };
+  document.getElementById('q').oninput = e => { gq = e.target.value; draw() };
+  draw();
+}
+const rowHtml = q => `<button class="row" data-id="${q.id}">${q.img ? imgTag(q, '') : `<div class="ph">${q.g}·${q.n}</div>`}<div><p>${esc(q.q)}</p><small>Խումբ ${q.g}, հարց ${q.n}</small></div></button>`;
+
+function groupMenu(g) {
+  loadPack(g);
+  const qs = G[g - 1].questions, s = groupStat(g);
+  const ids = qs.map(q => q.id);
+  const firstNew = Math.max(0, qs.findIndex(q => !S.ans[q.id]));
+  app.innerHTML = `${header('Խումբ ' + g, plural(qs.length, 'հարց'), true)}<main>
+    <div class="grp" style="cursor:default"><div class="num">${g}</div><div><b>Ճիշտ՝ ${s.ok} / ${s.n}</b><small>${s.bad ? 'Սխալներ՝ ' + s.bad : 'Սխալներ չկան'}</small><div class="bar"><i style="width:${s.ok / s.n * 100}%"></i><i class="r" style="width:${s.bad / s.n * 100}%"></i></div></div><span class="pct">${Math.round((s.ok + s.bad) / s.n * 100)}%</span></div>
+    <button class="big" data-a="learn"><div class="ic">${ic.grid}</div><div><b>${s.ok + s.bad ? 'Շարունակել' : 'Սովորել հերթականությամբ'}</b><span>Պատասխանը երևում է ընտրելուց անմիջապես հետո</span></div></button>
+    <button class="big accent" data-a="test"><div class="ic">${ic.exam}</div><div><b>Թեստ ըստ խմբի</b><span>${Math.min(CFG.n, qs.length)} պատահական հարց՝ առանց հուշման</span></div></button>
+    <button class="big" data-a="shuf"><div class="ic">${ic.shuf}</div><div><b>Բոլոր հարցերը խառը</b><span>Պատահական հերթականությամբ</span></div></button>
+    ${s.bad ? `<button class="big" data-a="bad"><div class="ic">${ic.warn}</div><div><b>Միայն սխալները</b><span>${plural(s.bad, 'հարց')}</span></div></button>` : ''}
+    <button class="btn" data-a="reset" style="width:100%">Զրոյացնել խմբի առաջընթացը</button>
+    <h3 class="sec">Խմբի բոլոր հարցերը</h3><div class="list">${qs.map(q => rowHtml({...q, g})).join('')}</div>
+  </main>`;
+  bindBack('groups');
+  app.onclick = e => {
+    const id = e.target.closest('[data-id]')?.dataset.id;
+    if (id) return practice({title: 'Խումբ ' + g, ids, start: ids.indexOf(id), back: () => groupMenu(g)});
+    const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'learn') practice({title: 'Խումբ ' + g, ids, start: firstNew, back: () => groupMenu(g)});
+    if (a === 'shuf') practice({title: 'Խումբ ' + g + ' · խառը', ids: shuffle(ids), back: () => groupMenu(g)});
+    if (a === 'bad') practice({title: 'Խումբ ' + g + ' · սխալներ', ids: ids.filter(i => S.ans[i] && !S.ans[i].c), back: () => groupMenu(g)});
+    if (a === 'test') runExam({title: 'Թեստ · խումբ ' + g, ids: shuffle(ids).slice(0, CFG.n), back: () => groupMenu(g)});
+    if (a === 'reset') modal('Զրոյացնե՞լ խումբ ' + g + '-ը', 'Այս խմբի պատասխանները կջնջվեն։', [['Չեղարկել', ''], ['Զրոյացնել', 'amb', () => { ids.forEach(i => delete S.ans[i]); S.wrong = S.wrong.filter(i => !ids.includes(i)); save(); badge(); groupMenu(g) }]]);
+  };
+}
+
+/* ---------- practice (instant feedback) ---------- */
+function practice({title, ids, start = 0, back}) {
+  if (!ids.length) { app.innerHTML = header(title, '', true) + '<main><div class="empty">Այստեղ դեռ հարցեր չկան</div></main>'; return bindBackFn(back) }
+  view = {ids, i: Math.max(0, start), chosen: {}};
+  const draw = () => {
+    const q = BY[view.ids[view.i]], ch = view.chosen[q.id], fav = S.fav.includes(q.id);
+    app.innerHTML = `${header(title, `Խումբ ${q.g} · հարց ${q.n}`, true, `<button class="ib star ${fav ? 'on' : ''}" id="fav" aria-label="Ընտրվածներում">${ic.star}</button>`)}<main>
+      <div class="strip" id="strip">${view.ids.map((id, k) => { const c = view.chosen[id]; const cls = c == null ? '' : BY[id].a === c ? 'ok' : 'bad'; return `<button class="${cls} ${k === view.i ? 'cur' : ''}" data-k="${k}">${k + 1}</button>` }).join('')}</div>
+      ${qcard(q, ch, ch != null)}
+      <div class="nav"><button class="btn" id="prev" ${view.i ? '' : 'disabled'}>Հետ</button><button class="btn pri" id="next">${view.i < view.ids.length - 1 ? 'Հաջորդը' : 'Ավարտ'}</button></div>
+    </main>`;
+    bindBackFn(back);
+    document.getElementById('strip').querySelector('.cur')?.scrollIntoView({inline: 'center', block: 'nearest'});
+    document.getElementById('fav').onclick = () => { S.fav = fav ? S.fav.filter(x => x !== q.id) : [q.id, ...S.fav]; save(); draw() };
+    document.getElementById('prev').onclick = () => { view.i--; draw(); scrollTo(0, 0) };
+    document.getElementById('next').onclick = () => { if (view.i < view.ids.length - 1) { view.i++; draw(); scrollTo(0, 0) } else summary() };
+    app.onclick = e => {
+      const k = e.target.closest('[data-k]')?.dataset.k; if (k != null) { view.i = +k; return draw() }
+      const o = e.target.closest('.opt'); if (!o || ch != null) return;
+      view.chosen[q.id] = +o.dataset.o; record(q, +o.dataset.o); draw();
+    };
+  };
+  const summary = () => {
+    const vals = Object.entries(view.chosen), ok = vals.filter(([id, c]) => BY[id].a === c).length;
+    modal('Ավարտ', `Պատասխանված՝ ${vals.length} / ${view.ids.length}, ճիշտ՝ ${ok}։`, [['Մնալ', ''], ['Դուրս գալ', 'pri', () => typeof back === 'function' ? back() : go(back)]]);
+  };
+  view.draw = draw; draw();
+}
+function bindBackFn(back) { const b = document.getElementById('back'); if (b) b.onclick = () => typeof back === 'function' ? back() : go(back) }
+function qcard(q, chosen, reveal) {
+  return `<div class="qcard">${q.img ? imgTag(q, 'Հարցի նկարը') : ''}<div class="qtext">${esc(q.q)}</div><div class="opts">${q.o.map((o, k) => {
+    const n = k + 1; let cls = '';
+    if (reveal) { if (n === q.a) cls = 'ok'; else if (n === chosen) cls = 'bad' } else if (n === chosen) cls = 'sel';
+    return `<button class="opt ${cls}" data-o="${n}" ${reveal ? 'disabled' : ''}><i>${n}</i><span>${esc(o)}</span></button>`
+  }).join('')}</div></div>`;
+}
+
+/* ---------- tests ---------- */
+function tests() {
+  view = null; setTab('tests');
+  const c = CFG;
+  app.innerHTML = `${header('Թեստեր', 'Ստուգում առանց հուշման')}<main>
+    <button class="big accent" data-a="exam"><div class="ic">${ic.exam}</div><div><b>Փորձնական քննություն</b><span>${c.n} հարց բոլոր 10 խմբերից · ${c.min} րոպե</span></div></button>
+    <button class="big" data-a="hard"><div class="ic">${ic.warn}</div><div><b>Քննություն իմ սխալներով</b><span>${S.wrong.length ? plural(Math.min(c.n, S.wrong.length), 'հարց') : 'Սկզբում լուծեք հարցեր'}</span></div></button>
+    <h3 class="sec">Թեստ ըստ խմբի</h3>
+    <div class="chips">${G.map(g => `<button class="chip" data-g="${g.g}">Խումբ ${g.g}</button>`).join('')}</div>
+    <p class="hint">Ինչպես իրական քննությունում՝ ${c.n} հարց, ${c.min} րոպե, թույլատրվում է առավելագույնը ${c.err} սխալ։ Փորձնական քննության հարցերը հավասարապես վերցվում են բոլոր խմբերից։</p>
+    ${S.exams.length ? `<h3 class="sec">Պատմություն</h3><div class="list">${S.exams.slice(0, 15).map(x => `<div class="row" style="cursor:default"><div class="ph" style="background:${x.pass ? 'var(--okbg)' : 'var(--badbg)'};color:${x.pass ? 'var(--ok)' : 'var(--bad)'}">${x.ok}/${x.n}</div><div><p>${x.pass ? 'Հանձնված' : 'Չհանձնված'} · ${esc(x.title)}</p><small>${new Date(x.t).toLocaleString('hy-AM', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})} · ${Math.floor(x.sec / 60)} ր ${x.sec % 60} վ</small></div></div>`).join('')}</div>` : ''}
+  </main>`;
+  app.onclick = e => {
+    const g = e.target.closest('[data-g]')?.dataset.g;
+    if (g) return runExam({title: 'Թեստ · խումբ ' + g, ids: shuffle(G[g - 1].questions.map(q => q.id)).slice(0, CFG.n), back: 'tests'});
+    const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'exam') startExam('tests');
+    if (a === 'hard' && S.wrong.length) runExam({title: 'Քննություն սխալներով', ids: shuffle(S.wrong).slice(0, CFG.n), back: 'tests'});
+  };
+}
+function startExam(back = 'home') {
+  const n = CFG.n, per = G.map((g, k) => Math.floor(n / G.length) + (k < n % G.length ? 1 : 0));
+  const ids = shuffle(G.flatMap((g, k) => shuffle(g.questions).slice(0, per[k]).map(q => q.id)));
+  runExam({title: 'Փորձնական քննություն', ids, back, full: true});
+}
+function runExam({title, ids, back, full}) {
+  setTab('tests');
+  const total = CFG.min * 60, t0 = Date.now();
+  view = {exam: true, ids, i: 0, chosen: {}, done: false};
+  const left = () => Math.max(0, total - Math.floor((Date.now() - t0) / 1000));
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const draw = () => {
+    const q = BY[ids[view.i]], ch = view.chosen[q.id], answered = Object.keys(view.chosen).length;
+    app.innerHTML = `${header(title, `Հարց ${view.i + 1} / ${ids.length}`, true, `<span class="timer" id="tm">${fmt(left())}</span>`)}<main>
+      <div class="strip" id="strip">${ids.map((id, k) => `<button class="${view.chosen[id] != null ? 'ans' : ''} ${k === view.i ? 'cur' : ''}" data-k="${k}">${k + 1}</button>`).join('')}</div>
+      ${qcard(q, ch, false)}
+      <div class="nav"><button class="btn" id="prev" ${view.i ? '' : 'disabled'}>Հետ</button><button class="btn pri" id="next">${view.i < ids.length - 1 ? 'Հաջորդը' : 'Ավարտել'}</button></div>
+      <div class="nav"><button class="btn amb" id="fin">Ավարտել քննությունը · ${answered}/${ids.length}</button></div>
+    </main>`;
+    document.getElementById('back').onclick = () => modal('Ընդհատե՞լ քննությունը', 'Արդյունքը չի պահպանվի։', [['Շարունակել', ''], ['Դուրս գալ', 'amb', () => { view.done = true; clearInterval(timer); typeof back === 'function' ? back() : go(back) }]]);
+    document.getElementById('strip').querySelector('.cur')?.scrollIntoView({inline: 'center', block: 'nearest'});
+    document.getElementById('prev').onclick = () => { view.i--; draw(); scrollTo(0, 0) };
+    document.getElementById('next').onclick = () => { if (view.i < ids.length - 1) { view.i++; draw(); scrollTo(0, 0) } else askFinish() };
+    document.getElementById('fin').onclick = askFinish;
+    app.onclick = e => {
+      const k = e.target.closest('[data-k]')?.dataset.k; if (k != null) { view.i = +k; return draw() }
+      const o = e.target.closest('.opt'); if (!o) return;
+      view.chosen[q.id] = +o.dataset.o;
+      if (view.i < ids.length - 1 && ch == null) { view.i++; scrollTo(0, 0) }
+      draw();
+    };
+  };
+  const askFinish = () => {
+    const miss = ids.length - Object.keys(view.chosen).length;
+    if (!miss) return finish();
+    modal('Ավարտե՞լ քննությունը', `Անպատասխան՝ ${plural(miss, 'հարց')}։ Դրանք կհաշվվեն որպես սխալ։`, [['Վերադառնալ', ''], ['Ավարտել', 'amb', finish]]);
+  };
+  const finish = () => {
+    if (view.done) return;
+    view.done = true; clearInterval(timer);
+    const sec = Math.min(total, Math.round((Date.now() - t0) / 1000));
+    let ok = 0;
+    for (const id of ids) { const c = view.chosen[id]; if (c != null ? record(BY[id], c) : (record(BY[id], 0), false)) ok++ }
+    const errs = ids.length - ok, pass = errs <= CFG.err;
+    S.exams.unshift({t: Date.now(), title, n: ids.length, ok, pass, sec}); S.exams = S.exams.slice(0, 50); save();
+    const wrongIds = ids.filter(id => view.chosen[id] !== BY[id].a);
+    app.innerHTML = `${header('Արդյունք', title, true)}<main>
+      <div class="res ${pass ? 'pass' : 'fail'}"><b>${ok}/${ids.length}</b><h2>${pass ? 'Քննությունը հանձնված է' : 'Քննությունը հանձնված չէ'}</h2><div>Սխալներ՝ ${errs} (թույլատրելի է ${CFG.err}) · ${fmt(sec)}</div></div>
+      <div class="nav"><button class="btn pri" id="again">Կրկին</button>${wrongIds.length ? '<button class="btn" id="rev">Սխալների վերլուծություն</button>' : ''}</div>
+      ${wrongIds.length ? `<h3 class="sec">Սխալներ</h3>${wrongIds.map(id => { const q = BY[id]; return `<div style="margin-bottom:14px">${qcard(q, view.chosen[id], true)}<p class="hint">Խումբ ${q.g}, հարց ${q.n}${view.chosen[id] == null ? ' · պատասխան չկա' : ''}</p></div>` }).join('')}` : ''}
+    </main>`;
+    bindBackFn(back);
+    app.onclick = null;
+    document.getElementById('again').onclick = () => full ? startExam(back) : runExam({title, ids: shuffle(ids), back});
+    const r = document.getElementById('rev'); if (r) r.onclick = () => practice({title: 'Սխալների վերլուծություն', ids: wrongIds, back});
+  };
+  clearInterval(timer);
+  timer = setInterval(() => {
+    const s = left(), el = document.getElementById('tm');
+    if (el) { el.textContent = fmt(s); el.classList.toggle('low', s < 120) }
+    if (!s) finish();
+  }, 1000);
+  draw();
+}
+
+/* ---------- mistakes ---------- */
+function mistakes() {
+  view = null; setTab('mistakes');
+  const ids = S.wrong.filter(id => BY[id]);
+  app.innerHTML = `${header('Սխալներ', ids.length ? plural(ids.length, 'հարց') : '')}<main>
+    ${ids.length ? `<p class="hint">Հարցը դուրս է գալիս ցանկից, երբ ճիշտ եք պատասխանում։</p>
+      <div class="nav" style="margin:0 0 16px"><button class="btn pri" data-a="go">Կրկնել բոլորը</button><button class="btn" data-a="mix">Խառը</button></div>
+      <div class="list">${ids.map(id => rowHtml(BY[id])).join('')}</div>` : '<div class="empty"><b>Սխալներ չկան</b><br>Սխալ պատասխանած հարցերը կհայտնվեն այստեղ։</div>'}
+    ${S.fav.length ? `<h3 class="sec">Ընտրվածներ</h3><div class="nav" style="margin:0 0 12px"><button class="btn" data-a="fav">Լուծել ընտրվածները (${S.fav.length})</button></div>` : ''}
+  </main>`;
+  app.onclick = e => {
+    const id = e.target.closest('[data-id]')?.dataset.id;
+    if (id) return practice({title: 'Աշխատանք սխալների վրա', ids, start: ids.indexOf(id), back: 'mistakes'});
+    const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'go') practice({title: 'Աշխատանք սխալների վրա', ids, back: 'mistakes'});
+    if (a === 'mix') practice({title: 'Սխալները խառը', ids: shuffle(ids), back: 'mistakes'});
+    if (a === 'fav') practice({title: 'Ընտրվածներ', ids: S.fav.slice(), back: 'mistakes'});
+  };
+}
+
+document.getElementById('tabs').onclick = e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go) };
+document.addEventListener('keydown', e => {
+  if (!view || document.querySelector('.modal')) return;
+  if (e.key === 'ArrowRight') document.getElementById('next')?.click();
+  if (e.key === 'ArrowLeft') document.getElementById('prev')?.click();
+  if (/^[1-5]$/.test(e.key)) document.querySelector(`.opt[data-o="${e.key}"]:not([disabled])`)?.click();
+});
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['home','groups','tests','mistakes'].includes(h) && !(view && view.exam && !view.done)) go(h) });
+badge();
+if (!ALL.length) app.innerHTML = '<div class="load">Չհաջողվեց բեռնել հարցերը։</div>';
+else { go(location.hash.slice(1) || 'home'); loadAll() }
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}) } catch (e) {}
+}
+</script>
+</body>
+</html>
